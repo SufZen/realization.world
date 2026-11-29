@@ -44,7 +44,7 @@ export default function PrivacyPage() {
           </section>
           <section>
             <h2>How long we keep it</h2>
-            <p>We keep a brief and our correspondence for up to 24 months after our last contact, unless it becomes part of an engagement, in which case the contract’s retention rules apply. Mailing-list data stays until you unsubscribe; after that we keep only your address on a do-not-email list, so we don’t write to you again by mistake. Open and click records are deleted after 24 months.</p>
+            <p>We keep a brief and our correspondence for up to 24 months after our last contact, unless it becomes part of an engagement, in which case the contract’s retention rules apply. Mailing-list data stays until you unsubscribe; after that we keep only your address on a do-not-email list, so we don’t write to you again by mistake. Open and click records are deleted after 24 months. Instagram and Facebook conversations are deleted from ManyChat 12 months after the last message; an email address you gave there stays on our mailing list under the rules above, until you unsubscribe.</p>
           </section>
           <section>
             <h2>Your rights</h2>
