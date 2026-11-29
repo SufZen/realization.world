@@ -10,6 +10,8 @@ export const metadata: Metadata = pageMetadata(
   "/privacy",
 );
 
+// ManyChat transfer line: manychat.com/legal/dpa (effective 16.10.2026, Annex 3: DPF + EU SCCs Module Two)
+// and the DPF list at dataprivacyframework.gov (ManyChat, EU-U.S. DPF: Active). Both checked 29.11.2026.
 const updated = "29 November 2026";
 
 export default function PrivacyPage() {
@@ -38,7 +40,7 @@ export default function PrivacyPage() {
           </section>
           <section>
             <h2>Where it goes</h2>
-            <p>The website does not store briefs in a database. A brief is sent by email to our inbox, hosted by Google Workspace. Webinar registrations and deal checks are kept in our Google Workspace (Sheets and Calendar). Our mailing list, including the email series, runs on Listmonk, open-source software we host on our own server in the EU, and is sent through Google Workspace. Messages from Instagram and Facebook are held in ManyChat and Meta. We share your data only with people who need it to answer you or run the event, and never sell it.</p>
+            <p>The website does not store briefs in a database. A brief is sent by email to our inbox, hosted by Google Workspace. Webinar registrations and deal checks are kept in our Google Workspace (Sheets and Calendar). Our mailing list, including the email series, runs on Listmonk, open-source software we host on our own server in the EU, and is sent through Google Workspace. Messages from Instagram and Facebook are held in ManyChat and Meta. ManyChat, Inc. is based in the United States; it is certified under the EU-U.S. Data Privacy Framework, and its data processing terms also include the EU Standard Contractual Clauses. We share your data only with people who need it to answer you or run the event, and never sell it.</p>
           </section>
           <section>
             <h2>How long we keep it</h2>
