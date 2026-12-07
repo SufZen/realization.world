@@ -167,7 +167,7 @@ export const pillars: Pillar[] = [
       },
       {
         name: "Problematic properties",
-        text: "Homes stuck in inheritance, co-owner deadlock | or paperwork go to FLUII, | our licensed stuck-property venture.",
+        text: "Homes stuck in inheritance, co-owner deadlock | or paperwork go to FLUII, | our stuck-property venture.",
         format: "Portugal",
         cta: { label: "Go to fluii.pt", href: "https://fluii.pt" },
       },
