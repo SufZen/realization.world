@@ -29,9 +29,9 @@ export const organizationSchema = {
   url: siteUrl,
   logo: `${siteUrl}/brand/icon-512.png`,
   description:
-    "Realization develops real estate in Portugal and builds the ventures and AI systems around it: residential development, property resolution, and advisory on AI adoption and operations.",
+    "Realization develops real estate in Portugal and builds the ventures and AI systems around it: residential development, property resolution, and advisory on AI adoption and operations. Active since 2019.",
   founder: { "@id": ids.founder },
-  foundingDate: "2019",
+  // foundingDate: [חסר: the company's registration date from the Certidão]. Asaf, 10.12: activity since 2019, company since 2022.
   email: contactEmail,
   areaServed: [
     { "@type": "Country", name: "Portugal" },
