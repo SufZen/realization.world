@@ -117,7 +117,7 @@ export default function RealEstatePage() {
 
       <section className="section surface-muted">
         <div className="container-wide">
-          <SectionHeading eyebrow="PROOF" title="We develop | what we advise on." intro="Arena, eleven homes in Barreiro, | and a licensed venture for stuck homes." />
+          <SectionHeading eyebrow="PROOF" title="We develop | what we advise on." intro="Arena, eleven homes in Barreiro, | and a venture for stuck homes." />
           <div className="ventures-grid">
             {work.map((item, index) => <WorkCard item={item} featured={index === 0} key={item.slug} />)}
           </div>

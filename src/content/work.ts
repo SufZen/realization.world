@@ -142,18 +142,16 @@ export const work: WorkItem[] = [
     years: "2026",
     location: "Portugal · Setúbal, Lisbon, Porto, Braga first",
     role: "Founder and product lead; a development lead owns software delivery",
-    descriptor: "A licensed platform that turns | legally or family-blocked homes | into a plan, a mandate and a buyer.",
+    descriptor: "A platform that turns | legally or family-blocked homes | into a plan, a mandate and a buyer.",
     summary:
-      "FLUII (fluii.pt, launched as realization.pt) resolves homes stuck in inheritance, co-owner deadlock or mismatched paperwork, then sells them to vetted investors. AI assistant Clara does the intake and drafting; licensed people make every decision about money and law.",
+      "FLUII (fluii.pt, launched as realization.pt) resolves homes stuck in inheritance, co-owner deadlock or mismatched paperwork, then sells them to vetted investors. AI assistant Clara does the intake and drafting; people make every decision about money and law.",
     problem:
       "Across Portugal, homes stand empty | while prices hit records. | Most are stuck by people and paperwork — | unsplit inheritances, absent co-owners, | registries that disagree — not by the building.",
     approach:
       "Owners describe the case to Clara | in Portuguese or English. | The case is scored, checked and turned into | a roadmap our team approves. | Investors see anonymised matches | and pay a small fee to unlock one deal room.",
     outcome:
       "Pre-launch is live with a waiting list | and the first owners invited. | A 10-case pilot decides pricing | before a wider launch.",
-    facts: [
-      { value: "AMI 25459", label: "licensed real-estate mediation" },
-    ],
+    facts: [],
     steps: {
       title: "Deadlock → | resolution.",
       intro: "AI does the busy work. | People make the decisions.",

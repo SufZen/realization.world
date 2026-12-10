@@ -33,10 +33,9 @@ export function workToMarkdown(item: WorkItem) {
     ...item.links.map((link) => `- Link: [${link.label}](${link.href})`),
     `- Page: ${siteUrl}/work/${item.slug}`,
     "",
-    "## Key facts",
-    "",
-    ...item.facts.map((fact) => `- **${fact.value}** — ${fact.label}`),
-    "",
+    ...(item.facts.length > 0
+      ? ["## Key facts", "", ...item.facts.map((fact) => `- **${fact.value}** — ${fact.label}`), ""]
+      : []),
     "## Problem",
     "",
     plain(item.problem),

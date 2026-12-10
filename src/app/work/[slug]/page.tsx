@@ -67,11 +67,11 @@ export default async function WorkItemPage({ params }: PageProps<"/work/[slug]">
             <p className="eyebrow">IN SHORT</p>
             <p className="case-summary__lead">{item.summary}</p>
           </div>
-          <dl className="case-facts">
+          {item.facts.length > 0 && <dl className="case-facts">
             {item.facts.map((fact) => (
               <div className="case-fact" key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>
             ))}
-          </dl>
+          </dl>}
         </div>
       </section>
 
