@@ -50,6 +50,8 @@ export default async function HomePage() {
 
       <Engines />
 
+      <Ventures />
+
       <section className="section">
         <div className="container-wide">
           <SectionHeading
@@ -79,7 +81,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <Ventures />
 
       <section className="cta-band">
         <div className="container-wide cta-band__grid">

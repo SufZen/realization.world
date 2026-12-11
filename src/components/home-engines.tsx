@@ -18,8 +18,9 @@ export function Engines() {
         <div className={`container-wide doors__grid ${styles.doors3}`}>
           {engines.items.map(({ name, title, text, link }, index) => (
             <article className={`door ${tones[index]}`} key={name}>
-              <p className="eyebrow">0{index + 1} · {name.toUpperCase()}</p>
-              <h2><Lines text={title} /></h2>
+              <p className="eyebrow">0{index + 1}</p>
+              <h2>{name}</h2>
+              <p><strong><Lines text={title} /></strong></p>
               <p>{text}</p>
               <ul className="door__links">
                 <li>
