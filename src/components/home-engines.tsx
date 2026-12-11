@@ -1,35 +1,47 @@
 import { ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { Lines } from "@/components/lines";
 import { SectionHeading } from "@/components/section-heading";
-import styles from "@/components/services/services.module.css";
+import { Lines } from "@/components/lines";
 import { engines, ventures } from "@/content/engines";
+import s from "./home-engines.module.css";
 
-const tones = ["door--brand", "door--dark", styles.doorLight];
+function Go({ href, label, external }: { href: string; label: string; external?: boolean }) {
+  const inner = (
+    <>
+      <span>{label}</span>
+      <ArrowUpRight aria-hidden="true" size={18} />
+    </>
+  );
+  return external ? (
+    <a href={href} target="_blank" rel="noopener">{inner}</a>
+  ) : (
+    <Link href={href}>{inner}</Link>
+  );
+}
 
-/** Homepage: the three engines (brand architecture, 11.12.2026). Replaces the pillar doors. */
+/** Homepage: three ways in, one per reader (brand architecture, 11.12.2026). Replaces the pillar doors. */
 export function Engines() {
   return (
     <section className="section" id="engines">
       <div className="container-wide">
         <SectionHeading eyebrow={engines.eyebrow} title={engines.title} intro={engines.intro} align="split" />
-      </div>
-      <div className="doors" aria-label="Three engines">
-        <div className={`container-wide doors__grid ${styles.doors3}`}>
-          {engines.items.map(({ name, title, text, link }, index) => (
-            <article className={`door ${tones[index]}`} key={name}>
-              <p className="eyebrow">0{index + 1}</p>
-              <h2>{name}</h2>
-              <p><strong><Lines text={title} /></strong></p>
-              <p>{text}</p>
-              <ul className="door__links">
-                <li>
-                  <Link href={link.href}><span>{link.label}</span><ArrowUpRight aria-hidden="true" size={18} /></Link>
-                </li>
-              </ul>
+        <div className={s.paths}>
+          {engines.items.map(({ engine, reader, text, image, cta }) => (
+            <article className={s.path} key={engine}>
+              <div className={s.media}>
+                <Image src={image.src} alt={image.alt} fill sizes="(max-width: 1000px) 100vw, 33vw" />
+              </div>
+              <div className={s.body}>
+                <p className={s.kicker}>{engine}</p>
+                <h3 className={s.reader}><Lines text={reader} /></h3>
+                <p className={s.text}>{text}</p>
+                <div className={s.cta}><Go {...cta} /></div>
+              </div>
             </article>
           ))}
         </div>
+        <div className="button-row"><Link className="button button--dark" href="/work">See all the work</Link></div>
       </div>
     </section>
   );
@@ -41,21 +53,21 @@ export function Ventures() {
     <section className="section surface-muted" id="ventures">
       <div className="container-wide">
         <SectionHeading eyebrow={ventures.eyebrow} title={ventures.title} />
-        <div className="audience-grid">
-          {ventures.items.map(({ name, text, link }) => (
-            <article className="audience-card" key={name}>
-              <p className="eyebrow">{ventures.tag}</p>
-              <h3>{name}</h3>
-              <p>{text}</p>
-              {link ? (
-                link.external ? (
-                  <a href={link.href} target="_blank" rel="noopener">{link.label}</a>
+        <div className={s.ventures}>
+          {ventures.items.map(({ name, logo, showName, text, link }) => (
+            <article className={s.venture} key={name}>
+              <div className={s.logo}>
+                {logo && <Image src={logo.src} alt={showName ? "" : name} width={logo.width} height={logo.height} />}
+                {(!logo || showName) && <span className={s.wordmark}>{name}</span>}
+              </div>
+              <p className={s.tag}>{ventures.tag}</p>
+              <p className={s.vtext}>{text}</p>
+              {link &&
+                (link.external ? (
+                  <a className={s.vlink} href={link.href} target="_blank" rel="noopener">{link.label}</a>
                 ) : (
-                  <Link href={link.href}>{link.label}</Link>
-                )
-              ) : (
-                <span aria-hidden="true" />
-              )}
+                  <Link className={s.vlink} href={link.href}>{link.label}</Link>
+                ))}
             </article>
           ))}
         </div>

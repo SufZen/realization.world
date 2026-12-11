@@ -5,7 +5,6 @@ import { ButtonLink } from "@/components/button-link";
 import Image from "next/image";
 import { SectionHeading } from "@/components/section-heading";
 import { JsonLd } from "@/components/json-ld";
-import { SelectedWork } from "@/components/selected-work";
 import { LatestFeed } from "@/components/channel-feed";
 import { CtaLink } from "@/components/services/cta-link";
 import { Engines, Ventures } from "@/components/home-engines";
@@ -52,18 +51,6 @@ export default async function HomePage() {
 
       <Ventures />
 
-      <section className="section">
-        <div className="container-wide">
-          <SectionHeading
-            eyebrow="SELECTED WORK"
-            title="Work behind | the approach."
-            intro="A development in Barreiro | and the system we run it on."
-            align="split"
-          />
-          <SelectedWork />
-          <div className="button-row"><ButtonLink href="/work" variant="dark">See all the work</ButtonLink></div>
-        </div>
-      </section>
 
       <section className="section surface-muted">
         <div className="container-wide">

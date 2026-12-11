@@ -1,0 +1,30 @@
+/* Homepage: three ways in (by reader) and the ventures. Built on the site's tokens. */
+.paths { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--border-hairline); border: 1px solid var(--border-hairline); margin-top: clamp(2rem, 4vw, 3rem); }
+.path { display: flex; flex-direction: column; background: var(--surface-page); }
+.path:first-child { background: var(--color-yellow); color: #000; }
+.path:nth-child(2) { background: #111; color: #fff; }
+.media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #000; }
+.media img { object-fit: cover; }
+.body { display: flex; flex: 1; flex-direction: column; padding: clamp(1.5rem, 3vw, 2.25rem); }
+.kicker { margin: 0; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; opacity: .7; }
+.path:nth-child(2) .kicker { color: var(--color-yellow); opacity: 1; }
+.reader { margin: .9rem 0 0; font-size: clamp(1.45rem, 2.1vw, 1.95rem); line-height: 1.12; }
+.path:nth-child(2) .reader { color: #fff; }
+.text { margin: 1rem 0 0; max-width: 42ch; font-size: .95rem; opacity: .82; }
+.cta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 1.75rem; }
+.cta a { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .9rem; border-top: 1px solid currentColor; border-bottom: 1px solid currentColor; font-weight: 700; }
+
+.ventures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2rem, 4vw, 3rem); }
+.venture { display: flex; flex-direction: column; min-height: 260px; padding: clamp(1.5rem, 3vw, 2rem); border: 1px solid var(--border-hairline); background: var(--surface-page); }
+.logo { display: flex; align-items: center; gap: .6rem; height: 44px; }
+.logo img { width: auto; height: 100%; max-width: 160px; }
+.logo img[alt=""] { background: #111; border-radius: 6px; padding: 4px; }
+.wordmark { font-size: 1.6rem; font-weight: 700; line-height: 1; }
+.tag { margin: 1.25rem 0 0; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--color-neutral-700); }
+.vtext { margin: .6rem 0 0; font-size: .95rem; }
+.vlink { margin-top: auto; padding-top: 1.5rem; font-weight: 700; text-decoration: underline; text-underline-offset: .25rem; }
+
+@media (max-width: 1000px) {
+  .paths, .ventures { grid-template-columns: minmax(0, 1fr); }
+  .media { aspect-ratio: 16 / 9; }
+}
