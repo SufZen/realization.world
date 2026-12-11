@@ -161,7 +161,7 @@ export function SystemsPage({ copy, path }: { copy: SystemsCopy; path: string })
 
       <FaqList {...copy.faq} />
 
-      <CtaBand {...copy.cta} primary={copy.intro} secondary={copy.session} pageRef={copy.ref} />
+      <CtaBand {...copy.cta} primary={copy.intro} pageRef={copy.ref} />
     </>
   );
 
