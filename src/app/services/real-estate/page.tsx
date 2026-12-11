@@ -21,7 +21,7 @@ const pillar = pillarBySlug("real-estate");
 
 export const metadata: Metadata = pageMetadata(
   "Real estate development in Portugal — deal checks, feasibility, development management",
-  "Before buying a site in Portugal, find what could stop it. A free deal check, a 60-minute deal consultation, feasibility studies and financial models, and development management in Portugal.",
+  "Before buying a site in Portugal, find what could stop it. A free deal check, feasibility studies and financial models, and development management in Portugal.",
   pillar.href,
 );
 
@@ -145,9 +145,8 @@ export default function RealEstatePage() {
       <CtaBand
         eyebrow="ONE DEAL AT A TIME"
         title="Have a deal | on the table?"
-        text="Book an hour to go through it together. | The fee is credited toward a feasibility study."
-        primary={pillar.session}
-        secondary={introCta("real-estate")}
+        text="Twenty minutes to see | whether it is worth a closer look."
+        primary={introCta("real-estate")}
         pageRef={pillar.ref}
       />
     </>
