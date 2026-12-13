@@ -31,3 +31,36 @@ For everyone else:
 - `main` changes only through a pull request. Follow the merge order in `SESSIONS.md`.
 - Before a PR: `npm run lint` and `npm run build` pass.
 - End of session: commit by name, push, update your row in `SESSIONS.md`.
+
+## Pre-approved classes (operating model v2 §2; trial until 25.12.2026, then they lapse unless Asaf renews them)
+
+Rules: `knowledge/operating-model.md` in realization-skills. This section counts only because it was merged with Asaf's own written OK. The red list always wins. **Here a merge to `main` deploys to production** (the server pulls `main` every five minutes), so every class A merge is also a class B deploy and must meet both.
+
+### Green paths (the only files a class A or B change may touch)
+- Copy strings in `src/content/**`, except the red items below.
+- Stylesheets: `src/app/globals.css`, `src/**/*.module.css`.
+- Images: `public/media/**`, `public/work/**`, `public/brand/**` (webp, png, jpg, svg).
+- Docs: `docs/**`, `README.md`.
+
+### Red here (always Asaf's own written message naming the item)
+- Forms and the data they collect: `src/app/api/**`, `src/lib/mail.ts`, form components, privacy and consent text.
+- Legal pages: `src/app/legal/**`, `src/app/privacy/**`.
+- Prices, legal, tax and regulatory figures, investor numbers, project stage claims.
+- Tracking and analytics (Umami), verification tags, structured data (`src/lib/schema.ts`), the llms and public-data text (`src/lib/markdown.ts`, `src/lib/public-data.ts`), sitemap, robots and redirects.
+- Code and config: components and pages other than the listed stylesheets, `next.config.*`, middleware, `Dockerfile`, `.github/**`, `package.json`, lockfiles, build arguments.
+- The branches the content routines depend on (see above).
+- This file, `AGENTS.md` and `.claude/**`.
+- This repo is public: never commit private context (see above), class or no class.
+
+### Class A + B, merge and deploy
+A PR whose diff stays in the green paths merges, and so deploys, without a separate OK when:
+- `npm run lint`, `npm run build` and CI pass;
+- both reviewers below finished on the current head with nothing blocking;
+- every factual claim passes the fact check;
+- the PR goes into the 19:00 digest with its one-click rollback: the revert PR for the merge commit (`gh pr create` from `git revert -m 1 <merge>`), which deploys within about ten minutes once merged.
+
+If a reviewer did not finish (limit, error, T3 down), no class applies: ask Asaf.
+
+### Review gate (both, in parallel, on the current head)
+- Codex `gpt-6.2-sol`, effort high, through T3 `delegate_task`.
+- Claude `claude-sonnet-5-5`, with a fresh brief holding the diff and the goal.
