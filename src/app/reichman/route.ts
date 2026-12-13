@@ -1,7 +1,6 @@
 /**
- * /reichman: the resource page behind the QR code on the last slide of Asaf's Reichman lecture (22.12.2026).
- * Asaf asked for it on 13.12.2026 (Task: Reichman English lecture, decision 5). The page is the lecture
- * team's file (lectures/reichman-2027-en/v2/reichman.html in realization-studio), served as is.
+ * /reichman: resource page behind the QR code on the last slide of the Reichman lecture (22.12.2026).
+ * Static HTML from the lecture materials, served as is.
  */
 const html = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Read Any Market in 60s | Realization</title>
 <style>*{box-sizing:border-box}body{margin:auto;max-width:690px;padding:6vh 6vw 60px;background:#141413;color:#faf8f1;font:18px/1.46 Arial,sans-serif}h1{font-size:clamp(42px,7vw,68px);line-height:1;letter-spacing:-.05em}b,a,small{color:#fdcc33}small{letter-spacing:.1em}p{margin:12px 0 26px}article{border-top:1px solid #555;padding:15px 0}a{display:inline-block;padding:12px 14px 12px 0}h2{margin:36px 0 0}.contact{background:#fdcc33;padding:14px;color:#171717;font-weight:bold}</style>
