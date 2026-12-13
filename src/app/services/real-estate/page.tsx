@@ -87,7 +87,7 @@ export default function RealEstatePage() {
 
       <section className="section surface-muted" id="offers">
         <div className="container-wide">
-          <SectionHeading eyebrow="WAYS TO START" title="Start with the numbers. | Then decide." intro="A free check on one listing, | a paid hour on one deal, | a fixed-scope study on one site." />
+          <SectionHeading eyebrow="WAYS TO START" title="Start with the numbers. | Then decide." intro="A free check on one listing, | then a fixed-scope study on one site." />
           <OfferList offers={pillar.offers} pageRef={pillar.ref} />
         </div>
       </section>
