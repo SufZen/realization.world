@@ -19,9 +19,9 @@ export type Venture = {
 };
 
 export const engines = {
-  eyebrow: "THREE ENGINES",
+  eyebrow: "THREE PILLARS",
   title: "One story: | property that should move | and doesn't.",
-  intro: "Three engines work on it, | and one door leads to all of them: | a 20-minute intro call.",
+  intro: "Three pillars carry it, | and one door leads to all of them: | a 20-minute intro call.",
   items: [
     {
       name: "Deals and projects",
