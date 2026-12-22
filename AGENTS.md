@@ -13,7 +13,7 @@ The realization.world website only. Brand, strategy, content and campaign materi
 - Keep each change to what was asked.
 
 ## Before a pull request is ready
-- `npm run lint` and `npm run build` pass.
+- `npm run lint`, `npm test` and `npm run build` pass.
 - Review bar: a finding blocks only when you can say who does what and what goes wrong for a real visitor. Security, privacy leaks, broken forms and lost content always block. Over-building is a finding too: say how it could be simpler.
 
 ## Commits
