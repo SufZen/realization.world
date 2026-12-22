@@ -1,5 +1,7 @@
 # Rules for Claude sessions in realization.world
 
+@AGENTS.md
+
 This repo is the website only. Everything else Realization makes (brand, strategy, content engine, campaigns, avatar studio) lives in `SufZen/realization-studio`, normally cloned next to this one at `../realization-studio`. Heavy media lives on Google Drive. Don't add non-website material here.
 
 Several Claude sessions work at the same time, sometimes in the same folder. The active-session board is `../realization-studio/SESSIONS.md`; full rules are in `../realization-studio/CLAUDE.md`. In short:
