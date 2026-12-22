@@ -74,7 +74,6 @@ export const services = {
         "Add-on · Team workshops on the client's own cases",
       ],
       first_steps: [
-        "AI Strategy Session · 60 min · €150, credited toward the Audit Sprint",
         "Audit Sprint · €495 + VAT, buy online: 90-min kickoff, joint audit, written report within 48 hours; optional RealizeOS setup session; fee credited toward implementation",
       ],
       pricing: "Each stage is priced as a separate fixed unit before it starts; stop after any stage.",
@@ -84,7 +83,6 @@ export const services = {
       url: `${siteUrl}/services/real-estate`,
       first_steps: [
         "Free deal check · send a listing link, get the numbers back",
-        "Portugal Deal & Investment Consultation · 60 min · €150, credited toward a feasibility study",
         "Feasibility study and financial model · fixed scope, by proposal",
         "Development management · limited number of projects",
       ],

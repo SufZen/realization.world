@@ -1,5 +1,5 @@
 import { whatsappUrl } from "./site";
-import { auditSprintCheckout, bookingTypes, pillarBySlug, sessionPrice, webinarEnds, type Offer, type SystemsCopy } from "./services";
+import { auditSprintCheckout, bookingTypes, pillarBySlug, webinarEnds, type Offer, type SystemsCopy } from "./services";
 
 /**
  * Hebrew version of the Systems page (/he/services/ai-systems), for the ads and the
@@ -60,14 +60,6 @@ export const systemsHe: SystemsCopy = {
     intro: "מתחילים באודיט, | או בשיחת היכרות אם רוצים לבדוק התאמה.",
     items: [
       ...freeLearning,
-      {
-        name: "פגישת אסטרטגיה לבינה מלאכותית",
-        text: "שעה על העסק שלכם: מאיפה כדאי להתחיל, | על מה אתם כבר משלמים ומה למדוד. | התשלום מקוזז ממחיר האודיט.",
-        format: "60 דקות · Google Meet",
-        price: sessionPrice,
-        amount: 150,
-        cta: { label: "לקביעת פגישה", href: bookingTypes.aiStrategySession, event: "book-session-ai-systems", data, carryRef: true },
-      },
       {
         name: "אודיט משותף (Audit Sprint)",
         text: "בודקים את העסק לעומק, | ותוך 48 שעות מקבלים דוח כתוב: | מה לתקן קודם, לפי סדר עדיפות. | דמי האודיט מתקזזים מההטמעה.",
@@ -152,7 +144,7 @@ export const systemsHe: SystemsCopy = {
     title: "מאיפה הבינה המלאכותית | צריכה להתחיל אצלכם?",
     text: "עשרים דקות מספיקות | כדי לדעת אם אבחון שווה את זה.",
   },
-  session: { ...pillar.session, label: `לפגישת אסטרטגיה · ${sessionPrice}`, data },
+  session: { label: "לשיחת היכרות של 20 דקות", href: bookingTypes.intro, event: "book-intro", data, carryRef: true },
   intro: { label: "לשיחת היכרות של 20 דקות", href: bookingTypes.intro, event: "book-intro", data, carryRef: true },
   alternate: { label: "In English", href: "/services/ai-systems", lang: "en" },
 };

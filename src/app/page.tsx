@@ -5,11 +5,10 @@ import { ButtonLink } from "@/components/button-link";
 import Image from "next/image";
 import { SectionHeading } from "@/components/section-heading";
 import { JsonLd } from "@/components/json-ld";
-import { SelectedWork } from "@/components/selected-work";
 import { LatestFeed } from "@/components/channel-feed";
 import { CtaLink } from "@/components/services/cta-link";
-import { PillarDoors } from "@/components/services/pillar-doors";
-import { insights, partnerPaths, siteUrl } from "@/content/site";
+import { Engines, Ventures } from "@/components/home-engines";
+import { insights, siteUrl } from "@/content/site";
 import { introCta } from "@/content/services";
 import { graph, websiteSchema } from "@/lib/schema";
 import { Lines } from "@/components/lines";
@@ -34,34 +33,24 @@ export default async function HomePage() {
         </div>
         <div className="container-wide home-hero__grid">
           <div className="home-hero__content">
-            <p className="eyebrow">REAL ESTATE · AI SYSTEMS · DELIVERY</p>
+            <p className="eyebrow">DEALS · VENTURES · SYSTEMS</p>
             <h1><span className="ln">Untapped potential.</span> <em className="ln">Realized.</em></h1>
             <p className="home-hero__lead">
               <span className="ln">Property can hold value and still go nowhere.</span>
               <span className="ln">We work on what holds it back.</span>
             </p>
             <div className="button-row">
-              <ButtonLink href="/services">See our services</ButtonLink>
-              <CtaLink cta={introCta("home")} pageRef="home" variant="outline" />
+              <CtaLink cta={introCta("home")} pageRef="home" variant="primary" />
+              <ButtonLink href="#engines" variant="outline">How we work</ButtonLink>
             </div>
           </div>
         </div>
       </section>
 
-      <PillarDoors />
+      <Engines />
 
-      <section className="section">
-        <div className="container-wide">
-          <SectionHeading
-            eyebrow="SELECTED WORK"
-            title="Work behind | the approach."
-            intro="A development in Barreiro | and the system we run it on."
-            align="split"
-          />
-          <SelectedWork />
-          <div className="button-row"><ButtonLink href="/work" variant="dark">See all the work</ButtonLink></div>
-        </div>
-      </section>
+      <Ventures />
+
 
       <section className="section surface-muted">
         <div className="container-wide">
@@ -79,25 +68,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container-wide">
-          <SectionHeading
-            eyebrow="PARTNER WITH US"
-            title="Bringing a property, | capital or a team?"
-            intro="Owners, operators and capital partners | have their own paths into our projects."
-          />
-          <div className="audience-grid">
-            {partnerPaths.map(({ slug, title, summary, icon: Icon }) => (
-              <Link className="audience-card" href={`/partners/${slug}`} key={slug}>
-                <Icon size={32} strokeWidth={1.5} aria-hidden="true" />
-                <h3><Lines text={title} /></h3>
-                <p><Lines text={summary} /></p>
-                <span>Follow this path</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
 
       <section className="cta-band">
         <div className="container-wide cta-band__grid">

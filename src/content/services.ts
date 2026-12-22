@@ -50,10 +50,6 @@ const tidycal = "https://schedule.realization.co.il";
  */
 export const bookingTypes = {
   intro: `${tidycal}/20-minute-intro-meeting-asaf`,
-  /** Portugal Deal & Investment Consultation. For now: the 60-min consulting type. */
-  dealConsultation: `${tidycal}/60-minute-consulting-meeting`,
-  /** AI Strategy Session. For now: the 60-min consulting type. */
-  aiStrategySession: `${tidycal}/60-minute-consulting-meeting`,
   /** Team and process setup intro: the same 20-minute intro as everywhere (x02, 18.11.2026). */
   deliveryIntro: `${tidycal}/20-minute-intro-meeting-asaf`,
   realizeosSetup: `${tidycal}/realizeos-setup`,
@@ -65,8 +61,6 @@ export const auditSprintCheckout: string | null = "https://buy.stripe.com/9B68wQ
 /** End of the 20.10 webinar (src/lib/webinar.ts). Its signup offers disappear after it. */
 export const webinarEnds = "2026-10-20T18:30:00Z";
 export const isWebinarOpen = (now = Date.now()) => now < Date.parse(webinarEnds);
-
-export const sessionPrice = "€150";
 
 /** The free 20-min intro, offered on every Services page (and the homepage, Learn and /links). */
 export const introCta = (pillar: PillarSlug | "hub" | "home" | "learn" | "links"): Cta => ({
@@ -128,13 +122,7 @@ export const pillars: Pillar[] = [
     forWhom: "Investors and developers in Portugal, | and owners of stuck or problematic properties.",
     icon: Building2,
     ref: "services-real-estate",
-    session: {
-      label: `Book a deal consultation · ${sessionPrice}`,
-      href: bookingTypes.dealConsultation,
-      event: "book-session-real-estate",
-      data: { pillar: "real-estate" },
-      carryRef: true,
-    },
+    session: introCta("real-estate"),
     offers: [
       {
         name: "Free deal check",
@@ -142,14 +130,6 @@ export const pillars: Pillar[] = [
         format: "Online form · reply by email",
         price: "Free",
         cta: { label: "Check a deal", href: "#deal-check" },
-      },
-      {
-        name: "Portugal Deal & Investment Consultation",
-        text: "An hour on one deal or one plan: price, costs, | financing, tax and the risks to check first. | The fee is credited toward a feasibility study.",
-        format: "60 min · Google Meet",
-        price: sessionPrice,
-        amount: 150,
-        cta: { label: "Book the consultation", href: bookingTypes.dealConsultation, event: "book-session-real-estate", data: { pillar: "real-estate" }, carryRef: true },
       },
       {
         name: "Feasibility study and financial model",
@@ -184,23 +164,9 @@ export const pillars: Pillar[] = [
     forWhom: "Developers, construction firms, | architecture offices and agencies.",
     icon: Cpu,
     ref: "services-ai-systems",
-    session: {
-      label: `Book a strategy session · ${sessionPrice}`,
-      href: bookingTypes.aiStrategySession,
-      event: "book-session-ai-systems",
-      data: { pillar: "ai-systems" },
-      carryRef: true,
-    },
+    session: introCta("ai-systems"),
     offers: [
       ...freeLearning,
-      {
-        name: "AI Strategy Session",
-        text: "An hour on your firm: where AI should start, | what you already pay for and what to measure. | The fee is credited toward the Audit Sprint.",
-        format: "60 min · Google Meet",
-        price: sessionPrice,
-        amount: 150,
-        cta: { label: "Book the session", href: bookingTypes.aiStrategySession, event: "book-session-ai-systems", data: { pillar: "ai-systems" }, carryRef: true },
-      },
       {
         name: "Audit Sprint",
         text: "A joint, in-depth audit of your firm. | Within 48 hours, a written report: | what to fix first, in order of priority. | The fee is credited toward implementation.",
@@ -312,7 +278,7 @@ export const realEstate = {
     ],
   },
   faqs: [
-    ["Is the deal check really free?", "Yes. It is how we meet investors. If the numbers work and you want to go further, the 60-minute consultation is the next step, and its fee is credited toward a feasibility study."],
+    ["Is the deal check really free?", "Yes. It is how we meet investors. If the numbers work and you want to go further, the next step is a 20-minute intro call."],
     ["Is this investment advice?", "No. We share numbers, assumptions and the risks we see. Decisions, and legal and tax advice, stay with you and your own advisers."],
     ["Can I invest in Arena?", "Arena’s financial terms are shared only with qualified capital partners, on request. Start on the capital partners page or with a 20-minute intro."],
     ["Where do you work, and in which languages?", "In Portugal, mostly the Lisbon area, and remotely with investors in Israel and elsewhere. We work in English and Hebrew, with basic Portuguese and Spanish."],
