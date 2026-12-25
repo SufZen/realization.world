@@ -39,6 +39,10 @@ async function createMailer() {
     name: "realization.co.il",
     requireTLS: port !== 465,
     tls: { servername: host },
+    // A relay that hangs must not hold the visitor's form (nodemailer waits minutes by default).
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 8000,
     ...(user && pass ? { auth: { user, pass } } : {}),
   };
   return nodemailer.createTransport(options);

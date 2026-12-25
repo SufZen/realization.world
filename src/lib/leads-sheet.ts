@@ -82,7 +82,7 @@ export async function appendLead(brief: Brief, source: LeadSource, env: Env = pr
 export async function deliverAny(what: string, deliveries: Array<[string, () => Promise<void>]>) {
   const results = await Promise.allSettled(deliveries.map(([, deliver]) => deliver()));
   results.forEach((result, index) => {
-    if (result.status === "rejected") console.error(`${what} failed to reach the ${deliveries[index][0]}`, result.reason);
+    if (result.status === "rejected") console.error(`${what} failed to reach the ${deliveries[index][0]}`, result.reason instanceof Error ? result.reason.message : "unknown error");
   });
   return results.some((result) => result.status === "fulfilled");
 }
