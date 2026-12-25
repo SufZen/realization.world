@@ -9,7 +9,7 @@ const lead = { name: "Dana Levi", email: "dana@example.com", ref: "arena-barreir
 test("first name: the first word, only when it plainly is a name", () => {
   assert.equal(firstName("  João  Silva"), "João");
   assert.equal(firstName("דנה כהן"), "דנה");
-  for (const bad of ["", "A Smith", "Dr. Levi", "Dr Levi", "Professor Silva", "Engenheira Ana", "Señora Paz", "www.spam.com now", "WIN$ big", "a".repeat(21), "Buy\u200bnow"]) assert.equal(firstName(bad), "", bad);
+  for (const bad of ["", "A Smith", "Dr. Levi", "Dr Levi", "Professor Silva", "Engº Rui", "Drª Ana", "Engenheira Ana", "Señora Paz", "www.spam.com now", "WIN$ big", "a".repeat(21), "Buy\u200bnow"]) assert.equal(firstName(bad), "", bad);
 });
 
 test("line follows the case page the visitor came from", () => {

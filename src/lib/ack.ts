@@ -17,7 +17,7 @@ const TITLES = new Set(["mr", "mrs", "ms", "miss", "sir", "dr", "dra", "prof", "
  */
 export function firstName(fullName: string) {
   const word = fullName.normalize("NFC").trim().split(/\s+/)[0] ?? "";
-  if (!/^\p{L}[\p{L}\p{M}]*$/u.test(word)) return "";
+  if (!/^\p{L}[\p{L}\p{M}]*$/u.test(word) || /[ªº]/.test(word)) return "";
   const letters = word.match(/\p{L}/gu)?.length ?? 0;
   return letters < 2 || letters > 20 || word.length > 40 || TITLES.has(word.toLowerCase()) ? "" : word;
 }
