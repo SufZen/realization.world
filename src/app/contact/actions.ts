@@ -2,6 +2,8 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
+import { acknowledge } from "@/lib/ack";
 import { EMAIL, clientKey, clip, line, rateLimited } from "@/lib/brief";
 import { briefDeliveryConfigured, deliverBrief } from "@/lib/deliver-brief";
 
@@ -57,5 +59,6 @@ export async function sendMessage(_previous: MessageState, form: FormData): Prom
     return { status: "unavailable", message: "We could not send your message just now. It is still here: send it by email or WhatsApp instead." };
   }
 
+  after(() => acknowledge({ name, email, ref: "" }, "contact"));
   redirect("/thank-you?path=general");
 }

@@ -2,6 +2,8 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
+import { acknowledge } from "@/lib/ack";
 import { clientKey, rateLimited, readBrief, validateBrief, type BriefField } from "@/lib/brief";
 import { briefDeliveryConfigured, deliverBrief } from "@/lib/deliver-brief";
 
@@ -33,5 +35,6 @@ export async function submitBrief(_previous: BriefState, form: FormData): Promis
     return { status: "unavailable", message: "We could not send your brief just now. It is still here — send it by email instead." };
   }
 
+  after(() => acknowledge(brief, "opportunity"));
   redirect(`/thank-you?path=${brief.path}`);
 }

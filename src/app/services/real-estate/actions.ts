@@ -2,6 +2,8 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
+import { acknowledge } from "@/lib/ack";
 import { clientKey, rateLimited } from "@/lib/brief";
 import { appendToSheet, dealCheckBrief, readDealCheck, sheetConfigured, validateDealCheck, type DealCheckField } from "@/lib/deal-check";
 import { mailConfigured, sendBrief } from "@/lib/mail";
@@ -44,5 +46,6 @@ export async function submitDealCheck(_previous: DealCheckState, form: FormData)
   });
   if (results.every((result) => result.status === "rejected")) return unavailable;
 
+  after(() => acknowledge(deal, "deal-check"));
   redirect("/services/real-estate/thank-you");
 }
