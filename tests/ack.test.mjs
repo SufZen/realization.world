@@ -13,7 +13,7 @@ test("first name: the first word, only when it plainly is a name", () => {
 });
 
 test("line follows the case page the visitor came from", () => {
-  assert.equal(businessLine("opportunity", "arena-barreiro"), "arena");
+  assert.equal(businessLine("opportunity", "arena-barreiro"), "arena"); assert.equal(businessLine("opportunity", "Arena-Barreiro"), "arena");
   assert.equal(businessLine("opportunity", "realizeos"), "realizeos");
   assert.equal(businessLine("opportunity", "ai-adoption-architecture-firm"), "realizeos");
   assert.equal(businessLine("opportunity", ""), "realization");

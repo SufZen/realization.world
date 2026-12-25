@@ -18,15 +18,16 @@ const TITLES = new Set(["mr", "mrs", "ms", "miss", "sir", "dr", "dra", "prof", "
 export function firstName(fullName: string) {
   const word = fullName.normalize("NFC").trim().split(/\s+/)[0] ?? "";
   if (!/^\p{L}[\p{L}\p{M}]*$/u.test(word)) return "";
-  const length = [...word].length;
-  return length < 2 || length > 20 || TITLES.has(word.toLowerCase()) ? "" : word;
+  const letters = word.match(/\p{L}/gu)?.length ?? 0;
+  return letters < 2 || letters > 20 || word.length > 40 || TITLES.has(word.toLowerCase()) ? "" : word;
 }
 
 /** The venture behind the case page the visitor came from (Asaf, 25.12.2026); Realization when unsure. */
 export function businessLine(source: AckSource, ref: string): BusinessLine {
   if (source !== "opportunity") return "realization";
-  if (ref === "arena-barreiro") return "arena";
-  if (ref === "realizeos" || ref === "ai-adoption-architecture-firm") return "realizeos";
+  const page = ref.toLowerCase();
+  if (page === "arena-barreiro") return "arena";
+  if (page === "realizeos" || page === "ai-adoption-architecture-firm") return "realizeos";
   return "realization";
 }
 
