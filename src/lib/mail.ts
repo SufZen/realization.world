@@ -154,7 +154,7 @@ export async function sendWebinarRegistration(reg: Registration) {
       ),
     });
   } catch (error) {
-    console.error("Webinar confirmation failed to send", error);
+    console.error("Webinar confirmation failed to send", error instanceof Error ? error.name : "unknown error");
   }
 }
 
