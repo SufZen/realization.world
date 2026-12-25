@@ -2,8 +2,10 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
+import { acknowledge } from "@/lib/ack";
 import { EMAIL, clientKey, clip, line, rateLimited } from "@/lib/brief";
-import { mailConfigured, sendBrief } from "@/lib/mail";
+import { briefDeliveryConfigured, deliverBrief } from "@/lib/deliver-brief";
 
 export type MessageField = "name" | "email" | "message" | "consent";
 
@@ -14,8 +16,8 @@ export type MessageState = {
 };
 
 /**
- * The short general message from /contact. It goes through the same mail backend as the
- * opportunity brief (path "general"), so it lands in the same inbox with the same subject shape.
+ * The short general message from /contact. It goes the same way as the
+ * opportunity brief (path "general"): to the same inbox and the same Sheet.
  */
 export async function sendMessage(_previous: MessageState, form: FormData): Promise<MessageState> {
   // Honeypot: real people never see or fill this field.
@@ -33,15 +35,15 @@ export async function sendMessage(_previous: MessageState, form: FormData): Prom
     return { status: "error", message: "Please check the highlighted fields.", fieldErrors };
   }
 
-  if (!mailConfigured()) {
+  if (!briefDeliveryConfigured()) {
     return { status: "unavailable", message: "Online sending is not available right now. Your message is still here: send it by email or WhatsApp instead." };
   }
   if (rateLimited(clientKey(await headers()))) {
     return { status: "error", message: "Too many messages from this connection. Please wait a few minutes, or email us directly." };
   }
 
-  try {
-    await sendBrief({
+  const delivered = await deliverBrief(
+    {
       path: "general",
       name,
       email,
@@ -50,11 +52,13 @@ export async function sendMessage(_previous: MessageState, form: FormData): Prom
       brief: message,
       context: "",
       ref: clip(form.get("ref"), 80).replace(/[^a-z0-9-]/gi, ""),
-    });
-  } catch (error) {
-    console.error("Contact message failed to send", error);
+    },
+    { form: "contact", page: "/contact" },
+  );
+  if (!delivered) {
     return { status: "unavailable", message: "We could not send your message just now. It is still here: send it by email or WhatsApp instead." };
   }
 
+  after(() => acknowledge({ name, email, ref: "" }, "contact"));
   redirect("/thank-you?path=general");
 }
