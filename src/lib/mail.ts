@@ -2,6 +2,7 @@ import { resolve4 } from "node:dns/promises";
 import { isIP } from "node:net";
 import nodemailer from "nodemailer";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
+import { leadSubject } from "@/lib/leads-sheet";
 import { describeRegistration, webinar, type Registration } from "@/lib/webinar";
 
 /**
@@ -38,6 +39,10 @@ async function createMailer() {
     name: "realization.co.il",
     requireTLS: port !== 465,
     tls: { servername: host },
+    // A relay that hangs must not hold the visitor's form (nodemailer waits minutes by default).
+    connectionTimeout: 8000,
+    greetingTimeout: 8000,
+    socketTimeout: 8000,
     ...(user && pass ? { auth: { user, pass } } : {}),
   };
   return nodemailer.createTransport(options);
@@ -149,7 +154,7 @@ export async function sendWebinarRegistration(reg: Registration) {
       ),
     });
   } catch (error) {
-    console.error("Webinar confirmation failed to send", error);
+    console.error("Webinar confirmation failed to send", error instanceof Error ? error.name : "unknown error");
   }
 }
 
@@ -164,8 +169,7 @@ export async function sendBrief(brief: Brief) {
     from: process.env.SMTP_FROM || process.env.SMTP_USER || to,
     to,
     replyTo: { name: brief.name, address: brief.email },
-    // Shared subject shape with the Live Lab: "… — <path> — <name>".
-    subject: `Realization opportunity brief — ${brief.path} — ${brief.name}`,
+    subject: leadSubject(brief),
     text: [
       `Path: ${brief.path}`,
       `Name: ${brief.name}`,
