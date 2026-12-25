@@ -9,7 +9,7 @@ export type BusinessLine = "realization" | "realizeos" | "arena";
 /** Not here: the webinar and the deal-check guide (they send their own email) and MCP briefs (the address is unverified). */
 export type AckSource = "contact" | "opportunity" | "deal-check";
 
-const TITLES = new Set(["mr", "mrs", "ms", "miss", "sir", "dr", "dra", "prof", "eng", "arq", "adv", "sr", "sra", "srta", "dom", "don", "dona", "doña", "doutor", "doutora", "engenheiro", "arquiteto", "מר", "גב", "גברת", "דר", "פרופ", "פרופסור", "עוד", "רב", "הרב", "אדון"]);
+const TITLES = new Set(["mr", "mrs", "ms", "miss", "sir", "dr", "dra", "prof", "eng", "arq", "adv", "sr", "sra", "srta", "dom", "don", "dona", "doña", "doctor", "doctora", "professor", "professora", "profesor", "profesora", "engineer", "engenheira", "ingeniero", "ingeniera", "arquiteta", "arquitecto", "arquitecta", "architect", "advogado", "advogada", "abogado", "abogada", "senhor", "senhora", "señor", "señora", "señorita", "mister", "madam", "דוקטור", "אדריכל", "אדריכלית", "מהנדס", "מהנדסת", "doutor", "doutora", "engenheiro", "arquiteto", "מר", "גב", "גברת", "דר", "פרופ", "פרופסור", "עוד", "רב", "הרב", "אדון"]);
 
 /**
  * First word of the full name, only when it plainly is a name: letters only, 2 to 20 of them, not a title.
