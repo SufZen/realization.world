@@ -3,7 +3,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { clientKey, rateLimited, readBrief, validateBrief, type BriefField } from "@/lib/brief";
-import { mailConfigured, sendBrief } from "@/lib/mail";
+import { briefDeliveryConfigured, deliverBrief } from "@/lib/deliver-brief";
 
 export type BriefState = {
   status: "idle" | "error" | "unavailable";
@@ -21,7 +21,7 @@ export async function submitBrief(_previous: BriefState, form: FormData): Promis
     return { status: "error", message: "Please check the highlighted fields.", fieldErrors };
   }
 
-  if (!mailConfigured()) {
+  if (!briefDeliveryConfigured()) {
     return { status: "unavailable", message: "Online sending is not available right now. Your brief is still here — send it by email instead." };
   }
 
@@ -29,10 +29,7 @@ export async function submitBrief(_previous: BriefState, form: FormData): Promis
     return { status: "error", message: "Too many briefs from this connection. Please wait a few minutes, or email us directly." };
   }
 
-  try {
-    await sendBrief(brief);
-  } catch (error) {
-    console.error("Opportunity brief failed to send", error);
+  if (!(await deliverBrief(brief, { form: "opportunity", page: "/bring-an-opportunity" }))) {
     return { status: "unavailable", message: "We could not send your brief just now. It is still here — send it by email instead." };
   }
 

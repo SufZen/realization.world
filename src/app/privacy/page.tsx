@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata(
   "/privacy",
 );
 
-const updated = "14 October 2026";
+const updated = "25 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -36,7 +36,7 @@ export default function PrivacyPage() {
           </section>
           <section>
             <h2>Where it goes</h2>
-            <p>The website does not store briefs in a database. A brief is sent by email to our inbox, hosted by Google Workspace. Webinar registrations and deal checks are kept in our Google Workspace (Sheets and Calendar). Our mailing list runs on Listmonk, open-source software we host on our own server in the EU. We share your data only with people who need it to answer you or run the event, and never sell it.</p>
+            <p>The website does not store briefs in a database. A brief or contact message is sent by email to our inbox and added to a tracking sheet, both in our Google Workspace. Webinar registrations and deal checks are kept there too (Sheets and Calendar). Our mailing list runs on Listmonk, open-source software we host on our own server in the EU. We share your data only with people who need it to answer you or run the event, and never sell it.</p>
           </section>
           <section>
             <h2>How long we keep it</h2>

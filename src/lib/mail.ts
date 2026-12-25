@@ -2,6 +2,7 @@ import { resolve4 } from "node:dns/promises";
 import { isIP } from "node:net";
 import nodemailer from "nodemailer";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
+import { leadSubject } from "@/lib/leads-sheet";
 import { describeRegistration, webinar, type Registration } from "@/lib/webinar";
 
 /**
@@ -164,8 +165,7 @@ export async function sendBrief(brief: Brief) {
     from: process.env.SMTP_FROM || process.env.SMTP_USER || to,
     to,
     replyTo: { name: brief.name, address: brief.email },
-    // Shared subject shape with the Live Lab: "… — <path> — <name>".
-    subject: `Realization opportunity brief — ${brief.path} — ${brief.name}`,
+    subject: leadSubject(brief),
     text: [
       `Path: ${brief.path}`,
       `Name: ${brief.name}`,
