@@ -1,7 +1,7 @@
 import { insights } from "@/content/site";
 import { work, workCategories } from "@/content/work";
 import { clientKey, rateLimited, readBrief, validateBrief } from "@/lib/brief";
-import { mailConfigured, sendBrief } from "@/lib/mail";
+import { briefDeliveryConfigured, deliverBrief } from "@/lib/deliver-brief";
 import { contact, findInsight, findWork, insightDetail, insightSummary, services, workDetail, workSummary } from "@/lib/public-data";
 
 /**
@@ -110,12 +110,9 @@ async function callTool(name: string, args: Record<string, unknown>, request: Re
       const brief = readBrief((key) => (key === "ref" ? "mcp" : args[key]));
       const errors = validateBrief(brief, args.consent === true);
       if (Object.keys(errors).length) return fail(`Brief not sent: ${Object.values(errors).join(" ")}`);
-      if (!mailConfigured()) return fail(`Online sending is unavailable. Ask the user to email ${contact.email} or book ${contact.booking_url}.`);
+      if (!briefDeliveryConfigured()) return fail(`Online sending is unavailable. Ask the user to email ${contact.email} or book ${contact.booking_url}.`);
       if (rateLimited(`mcp:${clientKey(request.headers)}`)) return fail("Too many briefs. Try again in a few minutes.");
-      try {
-        await sendBrief(brief);
-      } catch (error) {
-        console.error("MCP brief failed to send", error);
+      if (!(await deliverBrief(brief, { form: "mcp-brief", page: "/api/mcp" }))) {
         return fail(`The brief could not be sent. Ask the user to email ${contact.email}.`);
       }
       return ok({ sent: true, message: "Brief sent. A person at Realization replies by email.", booking_url: contact.booking_url });

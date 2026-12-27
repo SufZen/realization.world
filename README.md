@@ -53,7 +53,7 @@ Navigation, audience, market and insight content lives in `src/content/site.ts`.
 
 For changes to the `/asaf/` profile, edit `public/asaf/index.html` and `public/asaf/profile.md` together. The profile's `tools/linebreak-check.js` can be run in the browser console at 1440, 1024, 880, and 390 px; it should report `problems: []`.
 
-The opportunity form sends the brief by email through a server action (`src/app/bring-an-opportunity/actions.ts`, `src/lib/mail.ts`) using the same SMTP variables as the Live Lab; see `.env.example`. Nothing is stored on the website. Without SMTP settings the form keeps the visitor's text and offers "open in your email app" instead. Validation and rate limiting are shared with the MCP `submit_brief` tool (`src/lib/brief.ts`).
+The opportunity form sends the brief by email through a server action (`src/app/bring-an-opportunity/actions.ts`, `src/lib/mail.ts`) using the same SMTP variables as the Live Lab; see `.env.example`. With `LEADS_SHEET_*` set, briefs and contact messages are also added to the "site leads" Google Sheet (`src/lib/leads-sheet.ts`); the visitor sees an error only when both fail. Nothing is stored on the website. Without either the form keeps the visitor's text and offers "open in your email app" instead. Validation and rate limiting are shared with the MCP `submit_brief` tool (`src/lib/brief.ts`).
 
 Analytics are optional and cookieless (Umami, `src/components/analytics.tsx`). Links carry `data-umami-event` attributes: `book-intro`, `whatsapp`, `open-brief`, `submit-brief`, `outbound`; a `/thank-you` page view is a submitted brief. The Services pages add `book-session-<pillar>`, `buy-audit`, `join-webinar`, `deal-check`, and elsewhere `join-newsletter`, `watch-video` and `social` (with `pillar`, `ref` and similar properties).
 
@@ -73,7 +73,7 @@ The multi-stage `Dockerfile` uses Next.js standalone output and runs as a non-ro
 
 **Merging to `main` is the deploy.** The production server checks `origin/main` every five minutes. When it has moved, the server pulls it, rebuilds the Docker image and restarts the container; the previous image is kept for rollback. A rebuild takes a few minutes, so a merge is usually live within about ten. Coolify runs on the same server but does not build or deploy this site, and settings entered in Coolify do not reach it.
 
-- **Runtime variables** from `.env.example` (SMTP for the forms, the webinar and deal-check Sheet webhooks) are set in an env file on the server, never in the repository. After changing one, recreate the container; no rebuild is needed.
+- **Runtime variables** from `.env.example` (SMTP for the forms, the leads, webinar and deal-check Sheet webhooks) are set in an env file on the server, never in the repository. After changing one, recreate the container; no rebuild is needed.
 - **Build-time variables** (`NEXT_PUBLIC_*` for Umami and search-console verification, and `UMAMI_PROXY_TARGET`) are passed to the Docker build as build arguments, so changing one needs a rebuild.
 - **Domain and HTTPS** are handled by the server's Traefik proxy in front of the container. Keep request limits and rate limiting there.
 - **Health check:** `GET /api/health`.
